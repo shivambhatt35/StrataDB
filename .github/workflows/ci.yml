@@ -1,0 +1,24 @@
+name: Build and correctness
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build-cmake -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build-cmake --parallel
+      - name: CTest
+        run: ctest --test-dir build-cmake --output-on-failure
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: make
+      - name: DuckDB differential smoke test
+        run: python benchmarks/run.py --rows 10000 --repeats 2 --output /tmp/smoke.json
