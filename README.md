@@ -142,6 +142,10 @@ To use your own numeric data, pass `--fact-csv PATH --dim-csv PATH` with headers
 | Row-oriented vs. column-oriented scan | 50M fact rows | 62.023 ms | 42.100 ms | 1.47× |
 | Nested-loop vs. hash join + group | 10K fact, 1K dimension | 3.922 ms | 0.140 ms | 28.1× |
 
+### Batch-size sensitivity
+
+A separate five-run sweep on 10M rows kept results identical across all batch sizes. Median join + group times were 111.387 ms (64), 108.384 ms (256), 105.245 ms (2,048), 143.520 ms (8,192), and 123.881 ms (32,768). The default 2,048 performed best in this one sweep; the shared host and variability mean repeated sweeps are needed before claiming an optimum. See [raw sweep results](benchmarks/batch_sweep.json).
+
 ### Process peak RSS at 50M rows
 
 | Query | StrataDB | DuckDB |

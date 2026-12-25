@@ -5,13 +5,13 @@ digraph StrataDB {
   gen [label="Deterministic generator\nor numeric CSV"];
   cli [label="CLI / physical plan\nscan | join | row_scan | nested",fillcolor="#e0e7ff",color="#818cf8"];
   subgraph cluster_storage {
-    label="In-memory columnar storage";color="#94a3b8";style="rounded,dashed";fontcolor="#475569";
-    fact [label="Transactions\ncustomer_id | amount | day",fillcolor="#ecfeff",color="#67e8f9"];
-    dim [label="Customers\ncustomer_id | region",fillcolor="#ecfeff",color="#67e8f9"];
+    label="";color="#94a3b8";style="rounded,dashed";fontcolor="#475569";
+    fact [label="Columnar transactions\ncustomer_id | amount | day",fillcolor="#ecfeff",color="#67e8f9"];
+    dim [label="Columnar customers\ncustomer_id | region",fillcolor="#ecfeff",color="#67e8f9"];
     {rank=same; fact;dim}
   }
   subgraph cluster_exec {
-    label="Physical operators (C++17)";color="#94a3b8";style="rounded,dashed";fontcolor="#475569";
+    label="";color="#94a3b8";style="rounded,dashed";fontcolor="#475569";
     scan [label="Batch scan\n2,048 rows by default"];
     filter [label="Predicate filter\nselection indices, no row copies"];
     build [label="Hash index build\nkey -> vector of payloads",fillcolor="#fef3c7",color="#f59e0b"];
@@ -22,10 +22,10 @@ digraph StrataDB {
     scan->filter->probe->aggregate;
     build->probe [label="lookup"];
   }
-  result [label="JSON result + raw timings\nmedian, throughput, peak RSS",fillcolor="#f1f5f9"];
+  result [label="JSON result + raw timings\nsample timings, peak RSS",fillcolor="#f1f5f9"];
   diff [label="DuckDB reference\nSame synthetic data and SQL",fillcolor="#fff7ed",color="#fdba74"];
-  verify [label="Exact correctness comparison\nBenchmark CSV / JSON",fillcolor="#dcfce7",color="#86efac"];
-  gen->fact;gen->dim;cli->scan [style=dashed];cli->direct [style=dashed];
+  verify [label="Exact results + benchmark CSV / JSON\nmedian, throughput, peak RSS",fillcolor="#dcfce7",color="#86efac"];
+  cli->gen [label="load or generate"];gen->fact;gen->dim;
   fact->scan;fact->direct;dim->build;aggregate->result;direct->result;
   result->verify;diff->verify;
   {rank=same;result;diff}
