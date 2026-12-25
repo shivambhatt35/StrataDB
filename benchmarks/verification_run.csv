@@ -1,0 +1,13 @@
+experiment,engine,query,rows,customers,median_ms,min_ms,max_ms,rows_per_sec,peak_rss_mib,repeats
+duckdb_comparison,stratadb,scan,100000,10000,0.0572,0.0559,0.0684,1747152142,43.91,5
+duckdb_comparison,duckdb,scan,100000,10000,1.4195,0.5535,2.2787,70449028,115.51,5
+duckdb_comparison,stratadb,join,100000,10000,4.7685,2.4078,6.5556,20971056,44.03,5
+duckdb_comparison,duckdb,join,100000,10000,3.3602,3.2627,8.6852,29760231,118.7,5
+storage_baseline,stratadb,row_scan,100000,10000,0.0678,0.0583,0.1143,1475296166,44.03,5
+duckdb_comparison,stratadb,scan,1000000,10000,1.3569,0.5992,1.4084,736951717,44.16,5
+duckdb_comparison,duckdb,scan,1000000,10000,3.6948,2.6043,6.1956,270649619,142.69,5
+duckdb_comparison,stratadb,join,1000000,10000,13.595,12.4436,26.1411,73556460,44.16,5
+duckdb_comparison,duckdb,join,1000000,10000,17.1489,15.0297,20.5391,58312877,145.42,5
+storage_baseline,stratadb,row_scan,1000000,10000,1.7875,0.9789,2.105,559450262,47.5,5
+join_algorithm,stratadb,join,10000,1000,0.126,0.1156,0.7154,79352484,44.16,5
+join_algorithm,stratadb,nested,10000,1000,6.6774,4.7367,8.1541,1497582,44.16,5

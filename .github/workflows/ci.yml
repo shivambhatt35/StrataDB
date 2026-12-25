@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: make
+      - run: make verify
+      - name: CSV fixture against DuckDB
+        run: python scripts/demo.py --duckdb --output /tmp/demo.json
       - name: DuckDB differential smoke test
         run: python benchmarks/run.py --rows 10000 --repeats 2 --output /tmp/smoke.json
